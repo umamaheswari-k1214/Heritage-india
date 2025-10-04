@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food 23</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6;}
+    header {
+      background: #e65100;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 32px;
+      font-weight: bold;
+      position: relative;
+    }
+    .back-btn {
+      position: absolute;
+      left: 20px; top: 20px;
+      padding: 8px 16px;
+      background: #bf360c; color: white;
+      border: none; border-radius: 5px;
+      cursor: pointer;
+    }
+    .back-btn:hover {background: #d84315;}
+    .section {
+      display: flex; align-items: center; padding: 30px;
+    }
+    .section img {
+      width: 350px; border-radius: 10px;
+      margin-right: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .section:nth-child(even) {flex-direction: row-reverse;}
+    .section p {flex: 1; font-size: 18px; text-align: justify;}
+  </style>
+</head>
+<body>
+
+  <header>
+    Tamil Nadu
+    <button class="back-btn" onclick="window.location.href='home.html#food'">Back</button>
+  </header>
+
+  <!-- Food Item 1 -->
+  <div class="section">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.dVLQskljOMVK5NtQbmMjcwHaEt?pid=Api&P=0&h=180" alt="Food 23 Item 1">
+    <p>A classic. Crispy fermented rice + lentil crepe, served with spicy/tangy sambar (lentil & vegetable stew) and coconut chutney. It’s everywhere, especially good in the morning in small local “dosa” shops.
+    </p>
+  </div>
+
+  <!-- Food Item 2 -->
+  <div class="section">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.kqDfXBUy23HYMqqx-eQDIgHaE8?pid=Api&P=0&h=180" alt="Food 23 Item 2">
+    <p>Chicken Chettinad Curry is a fiery, delicious traditional curry from the Chettinad region of South India. The cuisine is popular for the liberal use of aromatic spices, coconut & gingelly oil, which makes it unique from the other regional cuisines of South India.
+    </p>
+  </div>
+
+  <!-- Food Item 3 -->
+  <div class="section">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.O_VdPU6oxBSaaivZ9BbMhQHaHf?pid=Api&P=0&h=180" alt="Food 23 Item 3">
+    <p>A combo every traveler should try. Pongal is a savory dish made of rice & moong dal, seasoned with pepper, cumin, ghee etc.—simple but comforting. Pair that with strong Tamil filter coffee (served in steel tumblers) to complete the South Indian breakfast experience.
+    </p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kathak</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6;}
+    header {
+      background: #d35400;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      position: relative;
+    }
+    .back-btn {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      padding: 8px 16px;
+      background: #a04000;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .back-btn:hover {background: #6e2c00;}
+    .section {
+      display: flex;
+      align-items: center;
+      padding: 30px;
+    }
+    .section img {
+      width: 350px;
+      border-radius: 10px;
+      margin-right: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .section:nth-child(even) {flex-direction: row-reverse;}
+    .section p {
+      flex: 1;
+      font-size: 18px;
+      text-align: justify;
+    }
+        /* Learn Section */
+    .learn {
+      text-align: center;
+      padding: 40px;
+      background: #fce4ec; /* light background */
+    }
+    .learn h2 {
+      color: #b71c1c; /* heading color */
+      margin-bottom: 20px;
+    }
+    .learn a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 20px;
+      background: #d32f2f;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+    .learn a:hover {
+      background: #9a0007;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    Kathak – Classical Dance of North India
+    <button class="back-btn" onclick="window.location.href='home.html#dance'">Back</button>
+  </header>
+
+  <div class="section">
+    <img src="https://i.pinimg.com/736x/82/39/4e/82394e80afbeae92e2ada480835010c5.jpg" 
+    <p>
+      Kathak is a graceful classical dance that originated in the courts and temples of North India. 
+      Its name comes from the Sanskrit word *Katha* meaning "story," as it was traditionally performed 
+      by storytellers who narrated tales from epics through expressive gestures, spins, and footwork.
+    </p>
+  </div>
+
+  <div class="section">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/00/Kathak_Performance.jpg" alt="Kathak Performance">
+    <p>
+      Characterized by intricate foot movements, rapid pirouettes, and rhythmic patterns of ankle bells, 
+      Kathak combines devotion with entertainment. Today, it is performed worldwide as both a solo and 
+      group art form, keeping alive the cultural traditions of India.
+    </p>
+  </div>
+    <!-- Learn Section -->
+  <div class="learn">
+    <h2>📚 Learn Kathak Dance Online</h2>
+    <a href="https://www.youtube.com/results?search_query=kathak+dance+tutorial" target="_blank">YouTube Tutorials</a>
+    
+    <a href="https://en.wikipedia.org/wiki/Kathak" target="_blank">Skillshare Classes</a>
+  </div>
+
+</body>
+</html>

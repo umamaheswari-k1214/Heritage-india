@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garba</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6;}
+    header {
+      background: #ff7043;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      position: relative;
+    }
+    .back-btn {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      padding: 8px 16px;
+      background: #f4511e;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .back-btn:hover {background: #bf360c;}
+    .section {
+      display: flex;
+      align-items: center;
+      padding: 30px;
+    }
+    .section img {
+      width: 350px;
+      border-radius: 10px;
+      margin-right: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .section:nth-child(even) {flex-direction: row-reverse;}
+    .section p {
+      flex: 1;
+      font-size: 18px;
+      text-align: justify;
+    }
+    /* Learn Section */
+    .learn {
+      text-align: center;
+      padding: 40px;
+      background: #fce4ec;
+    }
+    .learn h2 {color: #b71c1c; margin-bottom: 20px;}
+    .learn a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 20px;
+      background: #d32f2f;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+    .learn a:hover {background: #9a0007;}
+  
+  </style>
+</head>
+<body>
+  <header>
+    Garba – Folk Dance of Gujarat
+    <button class="back-btn" onclick="window.location.href='home.html#dance'">Back</button>
+  </header>
+
+  <div class="section">
+    <img src="https://images.indianexpress.com/2015/10/india-hindu-festival_kuma.jpg?w=350" alt="Garba Dancers">
+    <p>
+      Garba is a traditional folk dance from Gujarat, performed especially during the festival of Navratri. 
+      It involves rhythmic clapping, circular formations, and synchronized movements that celebrate life, devotion, and community.
+    </p>
+  </div>
+
+  <div class="section">
+    <img src="https://cdn.britannica.com/90/94690-050-98B490DE/dancer-garba-dance-Ahmadabad-Gujarat-India-state.jpg" alt="Garba Performance">
+    <p>
+      Dancers wear colorful traditional attire, with women in lehengas and cholis adorned with mirror work and men in kurta-pajamas with vibrant turbans. 
+      The dance is performed to folk music, often accompanied by dhol and other percussion instruments, creating a lively and festive atmosphere.
+    </p>
+  </div>
+
+  <div class="section">
+    <img src="https://www.artidea.org/files/styles/large/public/landing-pages/webevent1180x700px2_0.png" alt="Garba Festival">
+    <p>
+      Garba is performed not only in temples and homes during Navratri but also on stage for cultural events worldwide. 
+      Its energetic steps, group formations, and joyful spirit make it one of India’s most popular and visually captivating folk dances.
+    </p>
+  </div>
+  <div class="learn">
+    <h2>📚 Learn Garba Dance Online</h2>
+    <a href="https://www.youtube.com/results?search_query=Garba+dance+tutorial" target="_blank">YouTube Tutorials</a>
+    <a href="https://www.britannica.com/art/garba" target="_blank">Skillshare Classes</a>
+  </div>
+</body>
+</html>

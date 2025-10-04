@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food 21</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6;}
+    header {
+      background: #e65100;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 32px;
+      font-weight: bold;
+      position: relative;
+    }
+    .back-btn {
+      position: absolute;
+      left: 20px; top: 20px;
+      padding: 8px 16px;
+      background: #bf360c; color: white;
+      border: none; border-radius: 5px;
+      cursor: pointer;
+    }
+    .back-btn:hover {background: #d84315;}
+    .section {
+      display: flex; align-items: center; padding: 30px;
+    }
+    .section img {
+      width: 350px; border-radius: 10px;
+      margin-right: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .section:nth-child(even) {flex-direction: row-reverse;}
+    .section p {flex: 1; font-size: 18px; text-align: justify;}
+  </style>
+</head>
+<body>
+
+  <header>
+    Rajasthan
+    <button class="back-btn" onclick="window.location.href='home.html#food'">Back</button>
+  </header>
+
+  <!-- Food Item 1 -->
+  <div class="section">
+    <img src="https://tse2.mm.bing.net/th/id/OIP.MLkB86t1o93j6XugOqeI5QHaEK?pid=Api&P=0&h=180" alt="Food 21 Item 1">
+    <p>This three-in-one treat dal baati churma is a typical Rajasthani treat. The Rajasthanis specialise in serving sweet and savoury dishes in combinations that steal the heart and delight the taste buds. A platter of semi-sweet Churma, spicy Dal and deep-fried Baati, is one such traditional Rajasthani dal baati churma combination.
+    </p>
+  </div>
+
+  <!-- Food Item 2 -->
+  <div class="section">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.zHEIq-vCl-kBl0LxhNKDTgHaFc?pid=Api&P=0&h=180" alt="Food 21 Item 2">
+    <p>Laal maas (lit. "red meat") is a meat curry from Rajasthan, India. It was traditionally prepared by Rajput royalty during hunts. It is a mutton or game curry prepared in a sauce of yoghurt and hot spices such as red Mathania chillies. This dish typically is very hot and rich in garlic. The gravy may be thick or liquid and is eaten with chapatis made out of wheat (usually eaten in summers) or bajra (a millet grown in Rajasthan and eaten in the winter months).
+    </p>
+  </div>
+
+  <!-- Food Item 3 -->
+  <div class="section">
+    <img src="https://tse1.mm.bing.net/th/id/OIP._6IP6rzL90hYUxBhiCuyqQHaFj?pid=Api&P=0&h=180" alt="Food 21 Item 3">
+    <p>A delightful dish from Rajasthani cuisine, Gatte are basically cooked gram flour dumplings which are added to the spicy curd gravy. This mouthwatering delight is full of spices and flavors that you just can’t resist.
+    </p>
+  </div>
+
+</body>
+</html>

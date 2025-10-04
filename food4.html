@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food 4</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6;}
+    header {
+      background: #e65100;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 32px;
+      font-weight: bold;
+      position: relative;
+    }
+    .back-btn {
+      position: absolute;
+      left: 20px; top: 20px;
+      padding: 8px 16px;
+      background: #bf360c; color: white;
+      border: none; border-radius: 5px;
+      cursor: pointer;
+    }
+    .back-btn:hover {background: #d84315;}
+    .section {
+      display: flex; align-items: center; padding: 30px;
+    }
+    .section img {
+      width: 350px; border-radius: 10px;
+      margin-right: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .section:nth-child(even) {flex-direction: row-reverse;}
+    .section p {flex: 1; font-size: 18px; text-align: justify;}
+  </style>
+</head>
+<body>
+
+  <header>
+     Bihar
+    <button class="back-btn" onclick="window.location.href='home.html#food'">Back</button>
+  </header>
+
+  <!-- Food Item 1 -->
+  <div class="section">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.nDvbukJSgRVkMcHEKZqtjAHaHI?pid=Api&P=0&h=180" alt="Food 4 Item 1">
+    <p>
+      Litti Chokha is a traditional dish from Bihar, also popular in Jharkhand and Eastern Uttar Pradesh. It's a rustic, flavorful, and wholesome meal made from whole wheat dough balls (Litti) stuffed with sattu (roasted gram flour) and served with a smoky mashed vegetable preparation (Chokha)—usually made of eggplant, tomato, and potato.
+    </p>
+  </div>
+
+  <!-- Food Item 2 -->
+  <div class="section">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.Tfor5bUq_DpnRucVutLT-QHaEK?pid=Api&P=0&h=180" alt="Food 4 Item 2">
+    <p>
+      Sattu Paratha is a traditional Indian flatbread stuffed with a filling made from sattu, which is roasted gram flour. This nutritious and flavorful dish is popular in the states of Bihar, Jharkhand, and Uttar Pradesh, where it is enjoyed as a wholesome breakfast, lunch, or dinner option.
+    </p>
+  </div>
+
+  <!-- Food Item 3 -->
+  <div class="section">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.rlzCV8oCeve5OAmCrM7AbwHaHz?pid=Api&P=0&h=180" alt="Food 4 Item 3">
+    <p>
+      Dal Pitha also known as Pithi, is a Bihari dish that is a mixture of spicy lentils is stuffed into rice flour doughs and then boiled or steamed in a saucepan. Indian language defines "dal" as lentils and "pitha" or "pithi" as whole wheat or freshly prepared rice flour dumplings. The steamed dumplings have a shape similar to that of Gujiyas in the past.
+    </p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Festival Calendar 2025 - Heritage India</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{--accent: #09b1ff;--bg:#fffdf5}
+    body{font-family:Inter, Arial, sans-serif;background:var(--bg);color:#111}
+    nav{background:var(--accent)}
+    nav a{color:#fff!important;font-weight:600}
+    header{background:linear-gradient(90deg,#fef3c7,#fde68a);padding:1rem 0;border-bottom:4px solid var(--accent)}
+    .brand{color:var(--accent);font-weight:800}
+    .month-nav{display:flex;gap:.5rem;flex-wrap:wrap}
+    .month-btn{min-width:96px}/* Calendar layout */
+.calendar-wrap{display:block}
+.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
+.weekday{background:#fafafa;border:1px solid #eee;min-height:36px;display:flex;align-items:center;justify-content:center;font-weight:700;border-radius:8px}
+.dates-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cell{background:#fff;border:1px solid #eee;padding:8px;min-height:84px;position:relative;border-radius:8px}
+.date-num{position:absolute;top:6px;right:8px;font-weight:700;color:#666;font-size:.9rem}
+
+/* festival highlight */
+.festival-day{background:#fff9e6;border:2px solid #ffd86b;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.04)}
+.badge-count{position:absolute;left:8px;bottom:8px;font-size:0.75rem;background:#ffd86b;padding:2px 6px;border-radius:999px}
+
+footer{background:var(--accent);color:white;padding:1rem;text-align:center;margin-top:1.5rem}
+#chatbotBtn{position:fixed;bottom:20px;right:20px;background:var(--accent);color:white;border:none;border-radius:50%;width:60px;height:60px;font-size:24px;cursor:pointer}
+@media (max-width:768px){.cell{min-height:92px}.month-btn{flex:1}}
+
+.today { border: 2px solid var(--accent) !important; }
+
+body.dark {
+  --bg: #121212;
+  --accent: #09b1ff;
+  background: var(--bg);
+  color: #e0e0e0;
+}
+
+body.dark header {
+  background: linear-gradient(90deg, #4b5563, #6b7280);
+  border-bottom: 4px solid var(--accent);
+}
+
+body.dark nav {
+  background: var(--accent);
+}
+
+body.dark .weekday {
+  background: #1f2937;
+  border-color: #374151;
+  color: #d1d5db;
+}
+
+body.dark .cell {
+  background: #1f2937;
+  border-color: #374151;
+  color: #d1d5db;
+}
+
+body.dark .date-num {
+  color: #9ca3af;
+}
+
+body.dark .festival-day {
+  background: #374151;
+  border-color: #fbbf24;
+}
+
+body.dark .badge-count {
+  background: #fbbf24;
+  color: #1f2937;
+}
+
+body.dark footer {
+  background: var(--accent);
+}
+
+body.dark .list-group-item {
+  background: #1f2937;
+  color: #d1d5db;
+  border-color: #374151;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand text-white" href="home.html">Heritage India</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="quiz.html">Quiz</a></li>
+          <li class="nav-item"><a class="nav-link" href="chatbot.html">Chatbot</a></li>
+          <li class="nav-item"><a class="nav-link active" href="festival-calendar.html">Festival Calendar</a></li>
+          <li class="nav-item"><a class="nav-link" href="community-stories.html">Community Stories</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><button id="darkModeToggle" class="nav-link">Toggle Dark Mode</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>  <header class="container">
+    <div>
+      <h1 class="brand">Heritage India — Festival Calendar 2025</h1>
+    </div>
+  </header>  <main class="container my-4">
+    <div class="row mb-3">
+      <div class="col-12">
+        <input type="text" id="festivalSearch" class="form-control" placeholder="Search for festivals...">
+      </div>
+    </div>
+    <div id="searchResults" class="mb-4"></div>
+    <div class="row mb-3">
+      <div class="col-12 d-flex month-nav flex-wrap" id="monthButtons"></div>
+    </div><div id="calendarHolder" class="calendar-wrap"></div>
+
+<!-- Modal -->
+<div class="modal fade" id="festivalModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-warning">
+        <h5 class="modal-title" id="modalTitle"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Developer note: lunar/ moon-based festivals can vary by region/ local sighting. The calendar uses commonly published 2025 dates. -->
+
+  </main>  <footer>
+    &copy; 2025 Digital Preservation of India’s Heritage & Traditions
+  </footer>  <!-- Chatbot Button --><button id="chatbotBtn">💬</button>
+
+<script>
+document.getElementById("chatbotBtn").onclick = function() {
+  window.location.href = "chatbot.html";
+};
+</script>
+
+  <!-- Bootstrap JS -->  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>  <script>
+    // --------- FESTIVAL DATA (clean, no duplicate keys) ---------
+    // Focused on South Indian festivals plus national ones. Keys are YYYY-MM-DD
+    const festivals = {
+      // January
+      "2025-01-01": [{name: "New Year's Day", desc: "Gregorian New Year (observance)."}],
+      "2025-01-10": [{name: "Vaikunta Ekadashi", desc: "Important Vishnu observance (South India focus)."}],
+      "2025-01-12": [{name: "National Youth Day (Swami Vivekananda Jayanti)", desc: "Birth anniversary of Swami Vivekananda."}],
+      "2025-01-13": [{name: "Lohri", desc: "Punjabi harvest festival; bonfires and songs."}],
+      "2025-01-14": [{name: "Makar Sankranti / Thai Pongal (start)", desc: "Thai Pongal / Makar Sankranti — harvest celebrations across South India and elsewhere."}],
+      "2025-01-15": [{name: "Thai Pongal / Bhogi", desc: "Pongal day: Bhogi and Pongal festivities."}],
+      "2025-01-16": [{name: "Mattu Pongal / Jallikattu (local)", desc: "Cattle day of Pongal; Jallikattu events where organised."}],
+      "2025-01-23": [{name: "Subhas Chandra Bose Jayanti", desc: "Netaji's birth anniversary."}],
+      "2025-01-26": [{name: "Republic Day", desc: "India's Republic Day — flag hoisting and parades."}],
+
+      // February
+      "2025-02-11": [{name: "Thaipusam (Tamil/Murugan)", desc: "Murugan festival observed in Tamil communities (date varies)."}],
+      "2025-02-14": [{name: "Valentine's Day", desc: "Secular observance celebrated widely."}],
+      "2025-02-26": [{name: "Maha Shivaratri", desc: "Great night of Shiva — fasting and vigils."}],
+
+      // March
+      "2025-03-14": [{name: "Holi", desc: "Festival of Colours."}],
+      "2025-03-30": [{name: "Ugadi / Gudi Padwa", desc: "Telugu/Kannada/New Year celebrations."}],
+
+      // April
+      "2025-04-06": [{name: "Ram Navami", desc: "Birthday of Lord Rama."}],
+      "2025-04-11": [{name: "Panguni Uthiram", desc: "Tamil festival — divine marriages and Murugan worship."}],
+      "2025-04-14": [{name: "Vishu / Puthandu", desc: "Malayali and Tamil New Year observances (Vishu/Puthandu)."}],
+      "2025-04-20": [{name: "Easter Sunday", desc: "Christian celebration."}],
+      "2025-04-30": [{name: "Akshaya Tritiya", desc: "Auspicious day for new ventures."}],
+
+      // May
+      "2025-05-01": [{name: "May Day", desc: "International Workers' Day."}],
+      "2025-05-06": [{name: "Thrissur Pooram", desc: "Kerala's grand Pooram festival (main Pooram day)."}],
+      "2025-05-08": [{name: "Meenakshi Tirukalyanam", desc: "Divine wedding ceremony in Madurai during Chithirai festival."}],
+      "2025-05-09": [{name: "Chithirai Ther (Car Festival)", desc: "Grand chariot procession in Madurai."}],
+      "2025-05-12": [{name: "Buddha Purnima", desc: "Birth/Enlightenment of Gautama Buddha."}],
+
+      // June
+      "2025-06-07": [{name: "Eid al-Adha (estimated)", desc: "Festival of Sacrifice; moon-sighting may adjust date."}],
+      "2025-06-26": [{name: "Bonalu (Hyderabad - window start)", desc: "Telangana temple festival; exact dates vary by city."}],
+      "2025-06-27": [{name: "Rath Yatra (regional)", desc: "Jagannath Rath Yatra processions."}],
+
+      // July
+      "2025-07-10": [{name: "Guru Purnima", desc: "Festival to honour gurus and teachers."}],
+      "2025-07-17": [{name: "Karkidaka Vavu Bali", desc: "Ancestral rites observed in Kerala during Karkidakam."}],
+      "2025-07-31": [{name: "Tulsidas Jayanti", desc: "Birth anniversary of Tulsidas."}],
+
+      // August
+      "2025-08-02": [{name: "Aadi Perukku (Tamil)", desc: "Tamil thanksgiving to rivers — Aadi Perukku."}],
+      "2025-08-15": [{name: "Independence Day", desc: "India Independence Day."}],
+      "2025-08-16": [{name: "Janmashtami", desc: "Birth of Lord Krishna (regional celebrations)."}],
+      "2025-08-27": [{name: "Ganesh Chaturthi (start)", desc: "Ganesha festival — idol installation across regions."}],
+
+      // September
+      "2025-09-05": [{name: "Thiruvonam (Onam main day)", desc: "Kerala's Onam — Thiruvonam day."}],
+      "2025-09-21": [{name: "Bathukamma (Telangana - window start)", desc: "Floral festival of Telangana, festival window in late Sep 2025."}],
+      "2025-09-22": [{name: "Navratri begins (Sharadiya)", desc: "Nine nights of Durga worship."}],
+      "2025-09-30": [{name: "Durga Ashtami", desc: "Important Durga Puja day."}],
+
+      // October
+      "2025-10-02": [{name: "Gandhi Jayanti / Vijayadashami", desc: "National holiday and Dussehra observance."}],
+      "2025-10-07": [{name: "Valmiki Jayanti", desc: "Regional observance."}],
+      "2025-10-10": [{name: "Karva Chauth", desc: "Fasting day for married women."}],
+      "2025-10-20": [{name: "Diwali (Lakshmi Puja)", desc: "Festival of Lights (main Diwali day for many in 2025)."}],
+      "2025-10-22": [{name: "Govardhan Puja", desc: "Diwali-related observance."}],
+      "2025-10-23": [{name: "Bhai Dooj", desc: "Siblings' festival after Diwali."}],
+      "2025-10-27": [{name: "Chhath Puja", desc: "Major festival in Bihar and eastern India; pilgrims travel widely including from South India."}],
+
+      // November
+      "2025-11-01": [{name: "Kannada Rajyotsava", desc: "Karnataka state formation day and regional observances."}],
+      "2025-11-05": [{name: "Guru Nanak Jayanti (Gurpurab)", desc: "Birth anniversary of Guru Nanak Dev Ji."}],
+      "2025-11-14": [{name: "Children's Day (Nehru Jayanti)", desc: "Celebration of children and Nehru's birth anniversary."}],
+      "2025-11-27": [{name: "Karthigai month observance", desc: "Karthigai-related observances begin in some temples (lead up to Karthigai Deepam)."}],
+
+      // December
+      "2025-12-04": [{name: "Karthigai Deepam", desc: "Tamil festival of lights observed in Tamil Nadu."}],
+      "2025-12-25": [{name: "Christmas Day", desc: "Celebration of the birth of Jesus Christ."}],
+      "2025-12-27": [{name: "Mandala Pooja / Sabarimala season", desc: "Ayyappa Mandala season observances in Kerala."}]
+    };
+
+    // For safety: ensure festival keys are unique and all in YYYY-MM-DD format.
+    // (This step consolidates any accidental duplicates if the data source had them.)
+    const festivalMap = {};
+    Object.keys(festivals).forEach(k => {
+      if(!festivalMap[k]) festivalMap[k] = [];
+      festivals[k].forEach(item => festivalMap[k].push(item));
+    });
+
+    const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+    function pad(n){return String(n).padStart(2,'0');}
+  function localKey(y,m,d){return `${y}-${pad(m+1)}-${pad(d)}`;}
+
+    function buildMonth(year,monthIndex){
+      const first = new Date(year,monthIndex,1);
+      const last = new Date(year,monthIndex+1,0);
+      const startDay = first.getDay(); // 0=Sun
+
+      const container = document.createElement('div');
+      container.className = 'mb-4';
+
+      // Month header + weekday headings
+  const monthHeader = document.createElement('h3'); monthHeader.innerText = `${monthNames[monthIndex]} ${year}`;
+      const weekdaysRow = document.createElement('div'); weekdaysRow.className = 'weekdays';
+      ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(w => {const el=document.createElement('div');el.className='weekday';el.innerText=w;weekdaysRow.appendChild(el);});
+
+      const datesGrid = document.createElement('div'); datesGrid.className = 'dates-grid';
+
+      // blank placeholders
+      for(let i=0;i<startDay;i++){const blank=document.createElement('div');blank.className='cell';datesGrid.appendChild(blank);}
+
+      // days
+      for(let d=1; d<=last.getDate(); d++){
+  const date = new Date(year,monthIndex,d);
+  const key = localKey(date.getFullYear(), date.getMonth(), date.getDate());
+  const cell = document.createElement('div'); cell.className='cell';
+  cell.innerHTML = `<div class="date-num">${d}</div>`;
+        if(festivalMap[key]){
+          cell.classList.add('festival-day');
+          const badge = document.createElement('div'); badge.className='badge-count'; badge.innerText = festivalMap[key].length > 1 ? festivalMap[key].length + '★' : '★';
+          cell.appendChild(badge);
+          cell.addEventListener('click', ()=> showModal(festivalMap[key], key));
+        }
+        if (d === currentDate.getDate() && monthIndex === currentDate.getMonth() && year === currentDate.getFullYear()) {
+          cell.classList.add('today');
+        }
+        datesGrid.appendChild(cell);
+      }
+
+      // trailing blanks to fill final row
+      const mod = datesGrid.children.length % 7;
+      if(mod !== 0){
+        for(let i=0;i<7-mod;i++){const b=document.createElement('div');b.className='cell';datesGrid.appendChild(b);} 
+      }
+
+      container.appendChild(monthHeader);
+      container.appendChild(weekdaysRow);
+      container.appendChild(datesGrid);
+      return container;
+    }
+
+    function showModal(festArr, dateKey){
+  document.getElementById('modalTitle').innerText = `Festival(s) on ${dateKey}`;
+  let html = '';
+  festArr.forEach(f=>{html += `<h5>${f.name}</h5><p>${f.desc}</p><hr/>`;});
+  document.getElementById('modalBody').innerHTML = html;
+  const modal = new bootstrap.Modal(document.getElementById('festivalModal'));
+  modal.show();
+    }
+
+    const currentDate = new Date(2025, 8, 21); // September 21, 2025 (0-based month index)
+
+    function init(){
+      const holder=document.getElementById('calendarHolder');
+      const monthButtons=document.getElementById('monthButtons');
+      const year=2025;
+      monthButtons.innerHTML='';
+      for(let m=0;m<12;m++){
+        const btn=document.createElement('button');btn.className='btn btn-outline-secondary month-btn';btn.innerText=monthNames[m];btn.addEventListener('click',()=>{holder.innerHTML='';holder.appendChild(buildMonth(year,m));window.scrollTo({top:0,behavior:'smooth'});});monthButtons.appendChild(btn);
+      }
+      holder.appendChild(buildMonth(year, currentDate.getMonth()));
+    }
+
+    document.addEventListener('DOMContentLoaded',init);
+    document.getElementById("chatbotBtn").addEventListener("click",()=>{window.location.href="chatbot.html"});
+    document.getElementById('darkModeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+    });
+    document.getElementById('festivalSearch').addEventListener('keyup', function(e) {
+      const term = e.target.value.toLowerCase();
+      const resultsDiv = document.getElementById('searchResults');
+      resultsDiv.innerHTML = '';
+      if (!term) return;
+      const matches = [];
+      Object.keys(festivalMap).forEach(key => {
+        festivalMap[key].forEach(f => {
+          if (f.name.toLowerCase().includes(term) || f.desc.toLowerCase().includes(term)) {
+            matches.push({date: key, ...f});
+          }
+        });
+      });
+      if (matches.length === 0) {
+        resultsDiv.innerHTML = '<p>No matching festivals found.</p>';
+        return;
+      }
+      const ul = document.createElement('ul');
+      ul.className = 'list-group';
+      matches.forEach(m => {
+        const li = document.createElement('li');
+        li.className = 'list-group-item';
+        li.innerHTML = `<strong>${m.date}: ${m.name}</strong> - ${m.desc}`;
+        const [y, mo, d] = m.date.split('-').map(Number);
+        li.addEventListener('click', () => {
+          holder.innerHTML = '';
+          holder.appendChild(buildMonth(y, mo - 1));
+        });
+        ul.appendChild(li);
+      });
+      resultsDiv.appendChild(ul);
+    });
+  </script></body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food 1</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6;}
+    header {
+      background: #e65100;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 32px;
+      font-weight: bold;
+      position: relative;
+    }
+    .back-btn {
+      position: absolute;
+      left: 20px; top: 20px;
+      padding: 8px 16px;
+      background: #bf360c; color: white;
+      border: none; border-radius: 5px;
+      cursor: pointer;
+    }
+    .back-btn:hover {background: #d84315;}
+    .section {
+      display: flex; align-items: center; padding: 30px;
+    }
+    .section img {
+      width: 350px; border-radius: 10px;
+      margin-right: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .section:nth-child(even) {flex-direction: row-reverse;}
+    .section p {flex: 1; font-size: 18px; text-align: justify;}
+  </style>
+</head>
+<body>
+
+  <header>
+    Andhra Pradesh
+    <button class="back-btn" onclick="window.location.href='home.html#food'">Back</button>
+  </header>
+
+  <!-- Food Item 1 -->
+  <div class="section">
+    <img src="https://sp.yimg.com/ib/th/id/OIP.94F3_jwFp7DXfLZfWiJhAwHaLH?pid=Api&w=148&h=148&c=7&dpr=2&rs=1" alt="Food 1 Item 1">
+    <p>
+      biryani, flavourful rice dish of Persian origin that has become a popular celebratory dish in South Asia, as well as a widely sold street food.
+
+The term biryani comes from the Farsi phrase birinj biriyan, “fried rice.” Rice is fried separately until about half-cooked, usually in oil or ghee, and then placed in a pot along with marinated meat or vegetables and spices. The other ingredients are also precooked for a short time, then layered in a pot called a deg, with the rice at the top so that the juices of the other ingredients steam it. In one common preparation, the pot is sealed with dough and then covered so that no steam escapes.
+    </p>
+  </div>
+
+  <!-- Food Item 2 -->
+  <div class="section">
+    <img src="https://www.yummytummyaarthi.com/wp-content/uploads/2015/06/nellore-chepala-pulusu-1.jpeg" alt="Food 1 Item 2">
+    <p>
+      Nellore Chepala Pulusu is a popular Andhra recipe made with onions, tomatoes, pulusu masala, fish which is cooked in a fiery tamarind sauce. The word 'chepala' means 'fish' and 'pulusu' means 'tamarind based gravy'. This is my go-to fish curry whenever I feel like having something spicy. This Fish pulusu is spicy and tangy red fish curry which goes well with steamed rice or ragi mudde.
+    </p>
+   </div>
+
+  <!-- Food Item 3 -->
+  <div class="section">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.oPTdBJJSkkwFErmjptJeiAHaE8?pid=Api&P=0&h=180" alt="Food 1 Item 3">
+    <p>
+     This Andhra chicken curry (Kodi Kura) is a spicy Andhra chicken recipe from Andhra Pradesh, India, popular in Telugu households. Andhra-style chicken curry combines freshly ground spices and tender chicken to create a flavorful chicken curry from Andhra cuisine. You can serve this with steamed rice, Perugu Pachadi, Garelu, Ragi Sangati (Ragi Mudde), or Chapati. 
+    </p>
+  </div>
+
+</body>
+</html>

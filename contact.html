@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Heritage India</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { font-family: Arial, sans-serif; background: #fffdf5; }
+    nav { background: #09b1ff; }
+    nav a { color: white !important; font-weight: bold; }
+    .contact-section { padding: 3rem 1rem; }
+    .contact-form { max-width: 600px; margin: auto; background: #fff3e0; padding: 25px;
+                    border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .contact-info { margin-top: 2rem; text-align: center; }
+    footer { background: #09b1ff; color: white; text-align: center; padding: 1rem; margin-top: 2rem; }
+    #chatbotBtn {
+      position: fixed; bottom: 20px; right: 20px;
+      background: #09b1ff; color: white; border: none;
+      border-radius: 50%; width: 60px; height: 60px;
+      font-size: 24px; cursor: pointer;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand text-white" href="home.html">Heritage India</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="quiz.html">Quiz</a></li>
+          <li class="nav-item"><a class="nav-link" href="chatbot.html">Chatbot</a></li>
+          <li class="nav-item"><a class="nav-link" href="festival-calendar.html">Festival Calendar</a></li>
+          <li class="nav-item"><a class="nav-link" href="community-stories.html">Community Stories</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contact Section -->
+  <div class="container contact-section">
+    <h2 class="text-center mb-4">📩 Contact Us</h2>
+    <div class="contact-form">
+      <form id="contactForm">
+        <div class="mb-3">
+          <input type="text" class="form-control" id="name" placeholder="Your Name" required>
+        </div>
+        <div class="mb-3">
+          <input type="email" class="form-control" id="email" placeholder="Your Email" required>
+        </div>
+        <div class="mb-3">
+          <textarea class="form-control" id="message" rows="4" placeholder="Your Message" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-warning w-100">Send Message</button>
+      </form>
+      <div id="submitSuccess" class="alert alert-success mt-3 d-none" role="alert">
+        ✅ Thank you! Your message has been successfully submitted.
+      </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="contact-info">
+      <p>📧 Email: <a href="mailto:heritageindia@gmail.com">heritageindia@gmail.com</a></p>
+      <p>📍 Location: New Delhi, India</p>
+      <p>📞 Phone: +91-9876543210</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Digital Preservation of India's Heritage & Traditions</p>
+  </footer>
+
+  <!-- Floating Chatbot Button -->
+  <button id="chatbotBtn">💬</button>
+
+<script>
+document.getElementById("chatbotBtn").onclick = function() {
+  window.location.href = "chatbot.html";
+};
+</script>
+
+  <!-- Firebase + Contact Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    // 🔑 Same Firebase Config as quiz.html
+    const firebaseConfig = {
+      apiKey: "AIzaSyBn9E2B_6_vh95zr8iN6Q4B-4Ed53zJgfU",
+      authDomain: "portfolio-8ccd0.firebaseapp.com",
+      databaseURL: "https://portfolio-8ccd0-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "portfolio-8ccd0",
+      storageBucket: "portfolio-8ccd0.appspot.com",
+      messagingSenderId: "606158651164",
+      appId: "1:606158651164:web:998b661dc35189f22384d9",
+      measurementId: "G-R7LSTE3J1Q"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+    const auth = getAuth(app);
+
+    let isAuthenticated = false;
+    let useAuthFallback = false;
+    let authenticationAttempted = false;
+
+    // 🔐 Anonymous Authentication
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        isAuthenticated = true;
+        console.log("✅ Authenticated anonymously");
+      } else if (!authenticationAttempted) {
+        authenticationAttempted = true;
+        signInAnonymously(auth)
+          .then(() => console.log("✅ Anonymous sign-in success"))
+          .catch((err) => {
+            console.error("⚠️ Anonymous sign-in failed:", err);
+            // Fallback if rules allow open access
+            useAuthFallback = true;
+            isAuthenticated = true;
+          });
+      }
+    });
+
+    // 📩 Save Contact Message
+    document.getElementById("contactForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !message) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      if (!isAuthenticated && !useAuthFallback) {
+        alert("Please wait… authenticating.");
+        return;
+      }
+
+      // Show success message immediately
+      const successDiv = document.getElementById("submitSuccess");
+      successDiv.classList.remove("d-none");
+      successDiv.textContent = "✅ Thank you! Your message has been successfully submitted.";
+
+      // Store in backend
+      try {
+        const contactRef = ref(database, "contacts");
+        await push(contactRef, {
+          name,
+          email,
+          message,
+          timestamp: Date.now(),
+          date: new Date().toISOString(),
+          userId: auth.currentUser ? auth.currentUser.uid : "fallback-user",
+          authMode: useAuthFallback ? "fallback" : "authenticated"
+        });
+
+        document.getElementById("contactForm").reset();
+        // Optionally, hide the message after a few seconds
+        setTimeout(() => {
+          successDiv.classList.add("d-none");
+        }, 4000);
+      } catch (err) {
+        console.error("Error saving message:", err);
+        successDiv.classList.remove("alert-success");
+        successDiv.classList.add("alert-danger");
+        successDiv.textContent = "❌ Error sending message. Check Firebase rules.";
+      }
+    });
+
+    // 💬 Chatbot button redirects to chatbot page (or open Dialogflow)
+    document.getElementById("chatbotBtn").addEventListener("click", () => {
+      window.location.href = "chatbot.html";
+    });
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food 24</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6;}
+    header {
+      background: #e65100;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 32px;
+      font-weight: bold;
+      position: relative;
+    }
+    .back-btn {
+      position: absolute;
+      left: 20px; top: 20px;
+      padding: 8px 16px;
+      background: #bf360c; color: white;
+      border: none; border-radius: 5px;
+      cursor: pointer;
+    }
+    .back-btn:hover {background: #d84315;}
+    .section {
+      display: flex; align-items: center; padding: 30px;
+    }
+    .section img {
+      width: 350px; border-radius: 10px;
+      margin-right: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .section:nth-child(even) {flex-direction: row-reverse;}
+    .section p {flex: 1; font-size: 18px; text-align: justify;}
+  </style>
+</head>
+<body>
+
+  <header>
+    Telangana
+    <button class="back-btn" onclick="window.location.href='home.html#food'">Back</button>
+  </header>
+
+  <!-- Food Item 1 -->
+  <div class="section">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.JvCoTsaVj8ASjlIlvM9mFgHaE8?pid=Api&P=0&h=180" alt="Food 24 Item 1">
+    <p>Hyderabadi biryani is a style of biryani originating from Hyderabad, India made with basmati rice and meat. Originating in the kitchens of the Nizam of Hyderabad, it combines elements of Hyderabadi and Mughlai cuisines. Hyderabad biryani is a key dish in Hyderabadi cuisine and it is so famous that the dish is considered synonymous with the city of Hyderabad.
+    </p>
+  </div>
+
+  <!-- Food Item 2 -->
+  <div class="section">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.sJM6fvWYLp4wS4FrwW7r1AHaEK?pid=Api&P=0&h=180" alt="Food 24 Item 2">
+    <p>Golichina Mamsam is a popular meat dish in Telangana, India. Golichina means fry in Telugu and it is made with local spices. It is a simple yet fiery mutton dish that goes well with either rice or paratha.
+    </p>
+  </div>
+
+  <!-- Food Item 3 -->
+  <div class="section">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.x6rTQ1eVgdSNuyrH7Urx3QHaE8?pid=Api&P=0&h=180" alt="Food 24 Item 3">
+    <p>Sarva pindi is a savory, circular-shaped pancake made from rice flour and peanuts in Telangana, India. In the Warangal district, the item is known as "tappala chekka", while in Siddipet it is also known as "sarva pindi". "Ganju" means utensil or a round shaped bowl and "pindi" means flour in Telugu language.
+    </p>
+  </div>
+
+</body>
+</html>
